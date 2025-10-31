@@ -53,7 +53,7 @@ export function AboutSection() {
           <div className="space-y-4">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Sobre Mim</h2>
             <p className="text-muted-foreground md:text-xl/relaxed">
-              Sou um desenvolvedor front-end apaixonado por criar interfaces de usuário bonitas e funcionais. Com experiência em tecnologias modernas como React e Next.js, busco constantemente aprender e aplicar as melhores práticas para entregar produtos digitais de alta qualidade.
+              Sou Pedro Gabriel, editor de vídeos e designer especializado em criar soluções visuais que unem estética, estratégia e propósito. Minha missão é transformar ideias em projetos que comuniquem de forma clara, envolvente e memorável.
             </p>
             <p className="text-muted-foreground md:text-xl/relaxed">
               Fora do código, gosto de explorar novas tecnologias, contribuir para projetos open-source e me manter atualizado com as últimas tendências do mundo do desenvolvimento.
