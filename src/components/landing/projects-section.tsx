@@ -4,6 +4,17 @@
 import { useRef, useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 
+const projects = [
+  {
+    id: 1,
+    videoUrl: "https://www.dropbox.com/scl/fi/62d1zv05c8l5id67uttpl/video-1761947853382.mp4?rlkey=vlk68m537u1om68a2vfms72ph&raw=1",
+  },
+  {
+    id: 2,
+    videoUrl: "https://www.dropbox.com/scl/fi/05iw73w2md61w5lnrucp3/video-1760898626218.mp4?rlkey=texr7xapzefutkou9afqrf93b&raw=1",
+  },
+];
+
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -34,24 +45,26 @@ export function ProjectsSection() {
             Aqui estão alguns dos projetos em que trabalhei.
           </p>
         </div>
-        <div className="grid gap-8">
-          <Card className="group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20">
-            <CardContent className="p-4">
-              <div className="aspect-video w-full overflow-hidden rounded-lg">
-                <video
-                  className="h-full w-full object-cover"
-                  src="https://www.dropbox.com/scl/fi/62d1zv05c8l5id67uttpl/video-1761947853382.mp4?rlkey=vlk68m537u1om68a2vfms72ph&raw=1"
-                  controls
-                  playsInline
-                  loop
-                  muted
-                  autoPlay
-                >
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-            </CardContent>
-          </Card>
+        <div className="grid gap-8 md:grid-cols-2">
+          {projects.map((project) => (
+            <Card key={project.id} className="group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20">
+              <CardContent className="p-4">
+                <div className="aspect-video w-full overflow-hidden rounded-lg">
+                  <video
+                    className="h-full w-full object-cover"
+                    src={project.videoUrl}
+                    controls
+                    playsInline
+                    loop
+                    muted
+                    autoPlay
+                  >
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
