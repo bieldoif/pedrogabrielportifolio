@@ -78,7 +78,7 @@ export function ProjectsSection() {
           {projects.map((project, index) => (
             <Card key={project.id} className={'group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20'}>
               <CardContent className="p-4">
-                <div className="aspect-video w-full overflow-hidden rounded-lg">
+                <div className="aspect-[9/16] w-full overflow-hidden rounded-lg">
                   {project.type === 'video' ? (
                     <video
                       className="h-full w-full object-cover"
@@ -95,8 +95,8 @@ export function ProjectsSection() {
                     <Image
                       src={project.url}
                       alt={project.description || `Project ${project.id}`}
-                      width={600}
-                      height={400}
+                      width={338}
+                      height={600}
                       data-ai-hint={project.imageHint}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
