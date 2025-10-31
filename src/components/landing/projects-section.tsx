@@ -1,35 +1,8 @@
+
 "use client";
 
 import { useRef, useEffect, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowRight } from "lucide-react";
-
-const projectData = [
-  {
-    id: "project1",
-    title: "E-commerce Platform",
-    description: "Uma plataforma de e-commerce completa com carrinho de compras, checkout e painel de administração.",
-  },
-  {
-    id: "project2",
-    title: "Project Management Dashboard",
-    description: "Um painel para gerenciamento de projetos com gráficos interativos e rastreamento de tarefas.",
-  },
-  {
-    id: "project3",
-    title: "Mobile Banking App",
-    description: "Um aplicativo de banco móvel com foco em usabilidade e segurança para transações financeiras.",
-  },
-  {
-    id: "project4",
-    title: "SaaS Landing Page",
-    description: "Uma landing page moderna e responsiva para um serviço de software como serviço (SaaS).",
-  },
-];
+import { Card, CardContent } from "@/components/ui/card";
 
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -61,37 +34,24 @@ export function ProjectsSection() {
             Aqui estão alguns dos projetos em que trabalhei.
           </p>
         </div>
-        <div className="grid gap-8 md:grid-cols-2">
-          {projectData.map((project) => {
-            const image = PlaceHolderImages.find((img) => img.id === project.id);
-            return (
-              <Card key={project.id} className="group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20">
-                <CardHeader className="p-0">
-                  {image && (
-                    <Image
-                      src={image.imageUrl}
-                      alt={project.title}
-                      width={600}
-                      height={400}
-                      data-ai-hint={image.imageHint}
-                      className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  )}
-                </CardHeader>
-                <CardContent className="p-6">
-                  <CardTitle className="mb-2">{project.title}</CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
-                </CardContent>
-                <CardFooter className="p-6 pt-0">
-                  <Button asChild variant="outline">
-                    <Link href="#">
-                      Ver Projeto <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
+        <div className="grid gap-8">
+          <Card className="group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20">
+            <CardContent className="p-4">
+              <div className="aspect-video w-full overflow-hidden rounded-lg">
+                <video
+                  className="h-full w-full object-cover"
+                  src="https://www.dropbox.com/scl/fi/62d1zv05c8l5id67uttpl/video-1761947853382.mp4?rlkey=vlk68m537u1om68a2vfms72ph&raw=1"
+                  controls
+                  playsInline
+                  loop
+                  muted
+                  autoPlay
+                >
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
