@@ -28,6 +28,13 @@ const projects = [
     type: "video",
     url: "https://www.dropbox.com/scl/fi/3hepc8m75ejizrspcd0v5/V-deo-do-WhatsApp-de-2025-10-19-s-13.33.00_d9eedd88.mp4?rlkey=e9q4h15nqpu5m7ljns5ni1cig&raw=1",
   },
+  {
+    id: 5,
+    type: "image",
+    url: "https://i.postimg.cc/TYcp2LRv/image-1761949950569.jpg",
+    description: "AI Generated Image",
+    imageHint: "abstract digital",
+  },
 ];
 
 export function ProjectsSection() {
@@ -60,9 +67,9 @@ export function ProjectsSection() {
             Aqui estão alguns dos projetos em que trabalhei.
           </p>
         </div>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
-          {projects.map((project) => (
-            <Card key={project.id} className="group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, index) => (
+            <Card key={project.id} className={`group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20 ${projects.length === 5 && index === 3 ? 'lg:col-span-2 lg:col-start-1' : ''} ${projects.length === 5 && index === 4 ? 'lg:col-start-auto' : ''}`}>
               <CardContent className="p-4">
                 <div className="aspect-video w-full overflow-hidden rounded-lg">
                   {project.type === 'video' ? (
