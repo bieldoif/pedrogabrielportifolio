@@ -4,6 +4,8 @@
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
+import { Expand } from "lucide-react";
+import { Button } from "../ui/button";
 
 const projects = [
   {
@@ -44,6 +46,59 @@ const projects = [
   },
 ];
 
+const ProjectMedia = ({ project }: { project: (typeof projects)[0] }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleFullscreen = () => {
+    if (videoRef.current) {
+      if (videoRef.current.requestFullscreen) {
+        videoRef.current.requestFullscreen();
+      }
+    }
+  };
+
+  return (
+    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-lg group">
+      {project.type === "video" ? (
+        <>
+          <video
+            ref={videoRef}
+            className="h-full w-full object-cover"
+            src={project.url}
+            controls
+            playsInline
+            loop
+            muted
+            autoPlay
+          >
+            Your browser does not support the video tag.
+          </video>
+          <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20 hover:text-white"
+              onClick={handleFullscreen}
+            >
+              <Expand className="h-8 w-8" />
+            </Button>
+          </div>
+        </>
+      ) : (
+        <Image
+          src={project.url}
+          alt={project.description || `Project ${project.id}`}
+          width={338}
+          height={600}
+          data-ai-hint={project.imageHint}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      )}
+    </div>
+  );
+};
+
+
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -75,33 +130,10 @@ export function ProjectsSection() {
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <Card key={project.id} className={'group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20'}>
               <CardContent className="p-4">
-                <div className="aspect-[9/16] w-full overflow-hidden rounded-lg">
-                  {project.type === 'video' ? (
-                    <video
-                      className="h-full w-full object-cover"
-                      src={project.url}
-                      controls
-                      playsInline
-                      loop
-                      muted
-                      autoPlay
-                    >
-                      Your browser does not support the video tag.
-                    </video>
-                  ) : (
-                    <Image
-                      src={project.url}
-                      alt={project.description || `Project ${project.id}`}
-                      width={338}
-                      height={600}
-                      data-ai-hint={project.imageHint}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  )}
-                </div>
+                <ProjectMedia project={project} />
               </CardContent>
             </Card>
           ))}
