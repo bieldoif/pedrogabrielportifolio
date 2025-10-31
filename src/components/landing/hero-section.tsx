@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { TypingEffect } from "./typing-effect";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowDown, FileText, Send } from "lucide-react";
+import { ArrowDown, FileText } from "lucide-react";
 
 export function HeroSection() {
   const avatar = PlaceHolderImages.find((img) => img.id === "avatar");
@@ -40,11 +40,6 @@ export function HeroSection() {
           <Button asChild size="lg">
             <Link href="#projects">
               <FileText className="mr-2 h-4 w-4" /> Ver Projetos
-            </Link>
-          </Button>
-          <Button asChild variant="secondary" size="lg">
-            <Link href="#contact">
-              <Send className="mr-2 h-4 w-4" /> Contato
             </Link>
           </Button>
         </div>
