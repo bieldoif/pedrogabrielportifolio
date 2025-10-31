@@ -11,7 +11,6 @@ const navLinks = [
   { href: "#hero", label: "Início" },
   { href: "#about", label: "Sobre" },
   { href: "#projects", label: "Projetos" },
-  { href: "#contact", label: "Contato" },
 ];
 
 export function Header() {
