@@ -33,7 +33,7 @@ export function HeroSection() {
             <TypingEffect text="Pedro Gabriel" className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary" />
           </h1>
           <p className="text-lg text-muted-foreground md:text-xl">
-            Desenvolvedor Front-End
+            editor de videos & desinger
           </p>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row">
