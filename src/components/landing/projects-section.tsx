@@ -35,6 +35,13 @@ const projects = [
     description: "AI Generated Image",
     imageHint: "abstract digital",
   },
+  {
+    id: 6,
+    type: "image",
+    url: "https://i.postimg.cc/sD3gLjp2/image-1761949749018.jpg",
+    description: "AI Generated Image",
+    imageHint: "futuristic city",
+  },
 ];
 
 export function ProjectsSection() {
@@ -69,7 +76,7 @@ export function ProjectsSection() {
         </div>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
-            <Card key={project.id} className={`group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20 ${projects.length === 5 && index === 3 ? 'lg:col-span-2 lg:col-start-1' : ''} ${projects.length === 5 && index === 4 ? 'lg:col-start-auto' : ''}`}>
+            <Card key={project.id} className={'group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20'}>
               <CardContent className="p-4">
                 <div className="aspect-video w-full overflow-hidden rounded-lg">
                   {project.type === 'video' ? (
