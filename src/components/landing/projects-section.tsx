@@ -2,16 +2,26 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
+import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 
 const projects = [
   {
     id: 1,
-    videoUrl: "https://www.dropbox.com/scl/fi/62d1zv05c8l5id67uttpl/video-1761947853382.mp4?rlkey=vlk68m537u1om68a2vfms72ph&raw=1",
+    type: "video",
+    url: "https://www.dropbox.com/scl/fi/62d1zv05c8l5id67uttpl/video-1761947853382.mp4?rlkey=vlk68m537u1om68a2vfms72ph&raw=1",
   },
   {
     id: 2,
-    videoUrl: "https://www.dropbox.com/scl/fi/05iw73w2md61w5lnrucp3/video-1760898626218.mp4?rlkey=texr7xapzefutkou9afqrf93b&raw=1",
+    type: "video",
+    url: "https://www.dropbox.com/scl/fi/05iw73w2md61w5lnrucp3/video-1760898626218.mp4?rlkey=texr7xapzefutkou9afqrf93b&raw=1",
+  },
+  {
+    id: 3,
+    type: "image",
+    url: "https://i.postimg.cc/qB99MDNn/image-1761948282795.jpg",
+    description: "AI Generated Image",
+    imageHint: "abstract art",
   },
 ];
 
@@ -45,22 +55,33 @@ export function ProjectsSection() {
             Aqui estão alguns dos projetos em que trabalhei.
           </p>
         </div>
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <Card key={project.id} className="group overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/20">
               <CardContent className="p-4">
                 <div className="aspect-video w-full overflow-hidden rounded-lg">
-                  <video
-                    className="h-full w-full object-cover"
-                    src={project.videoUrl}
-                    controls
-                    playsInline
-                    loop
-                    muted
-                    autoPlay
-                  >
-                    Your browser does not support the video tag.
-                  </video>
+                  {project.type === 'video' ? (
+                    <video
+                      className="h-full w-full object-cover"
+                      src={project.url}
+                      controls
+                      playsInline
+                      loop
+                      muted
+                      autoPlay
+                    >
+                      Your browser does not support the video tag.
+                    </video>
+                  ) : (
+                    <Image
+                      src={project.url}
+                      alt={project.description || `Project ${project.id}`}
+                      width={600}
+                      height={400}
+                      data-ai-hint={project.imageHint}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  )}
                 </div>
               </CardContent>
             </Card>
