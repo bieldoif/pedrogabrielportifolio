@@ -56,7 +56,7 @@ export function AboutSection() {
               Sou Pedro Gabriel, editor de vídeos e designer especializado em criar soluções visuais que unem estética, estratégia e propósito. Minha missão é transformar ideias em projetos que comuniquem de forma clara, envolvente e memorável.
             </p>
             <p className="text-muted-foreground md:text-xl/relaxed">
-              Fora do código, gosto de explorar novas tecnologias, contribuir para projetos open-source e me manter atualizado com as últimas tendências do mundo do desenvolvimento.
+              Com experiência em edição de vídeos, design gráfico e motion design, desenvolvo materiais que fortalecem marcas, destacam produtos e contam histórias de maneira autêntica. Cada trabalho é conduzido com atenção aos detalhes, coerência visual e compromisso com a qualidade e o resultado final.
             </p>
           </div>
           <Card>
